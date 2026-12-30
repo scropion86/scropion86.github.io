@@ -7,10 +7,11 @@ Complete guide for setting up and developing with the Kopi Hugo theme.
 ## Prerequisites
 
 ### Required
-- **Hugo Extended** - Version 0.146.0 or higher
+- **Hugo Extended** v0.158.0 or higher
   - Download: [https://gohugo.io/installation/](https://gohugo.io/installation/)
-  - **Important:** Must be the Extended version (supports SCSS/SASS compilation)
-  - Verify installation: `hugo version`
+- [Dart Sass](https://sass-lang.com/install/) on your PATH
+
+Run `hugo version` and `sass --version` to check your installation. GitHub Actions uses Hugo v0.173.2 and Dart Sass v2.3.0.
 
 ### Optional but Recommended
 - **Git** - For version control
@@ -66,7 +67,7 @@ Press `Ctrl+C` in your terminal to stop the local development server.
 
 ```yaml
 baseURL: "https://example.com/"
-languageCode: "en-us"
+locale: "en-US"
 title: "My Site"
 theme: kopi
 
@@ -177,12 +178,10 @@ Place custom JS files in `assets/js/` and import them in your template.
 ## Troubleshooting
 
 ### "Hugo version too old"
-- Update Hugo to the latest Extended version
-- Run `hugo version` to verify
-- Minimum required: v0.146.0
+- Run `hugo version` and check that the version is at least v0.158.0.
 
 ### SCSS compilation errors
-- Ensure you're using Hugo Extended, not Standard
+- Run `sass --version` in the shell that runs Hugo. If the command fails, install standalone Dart Sass and add its directory to your PATH.
 - Check for syntax errors in `assets/css/`
 - Clear Hugo cache: `hugo mod clean`
 

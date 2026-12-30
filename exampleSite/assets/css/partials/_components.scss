@@ -1,3 +1,5 @@
+@use "variables";
+
 /* --- UI Components --- */
 
 /* Buttons */
@@ -47,7 +49,7 @@
     border-radius: var(--radius-container);
 }
 
-@include md {
+@include variables.md {
     .post-image { height: 280px; }
     .span-col-2 .post-image { height: 450px; }
 }
@@ -62,7 +64,7 @@
     justify-content: center;
 }
 
-@include md {
+@include variables.md {
     .post-card.text-only { padding: 2rem; }
 }
 
@@ -78,13 +80,13 @@
 
 .post-title { font-size: 1.5rem; line-height: 1.3; }
 
-@include md {
+@include variables.md {
     .span-col-2 .post-title { font-size: 2.25rem; }
 }
 
 .post-excerpt { color: var(--text-muted); font-size: 1rem; flex-grow: 1; }
 
-@include md {
+@include variables.md {
     .span-col-2 .post-excerpt { font-size: 1.1rem; max-width: 65ch; }
 }
 
@@ -125,7 +127,7 @@
     border-top: 1px solid var(--border);
 }
 
-@include md { .pagination { grid-column: span 2; } }
+@include variables.md { .pagination { grid-column: span 2; } }
 
 .pagination a, .pagination span {
     display: flex; align-items: center; justify-content: center;

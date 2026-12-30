@@ -1,5 +1,5 @@
 baseURL: 'https://mlotfy.win/'
-languageCode: 'en-US'
+locale: 'en-US'
 title: 'Edge & Logic Blog'
 theme: 'kopi'
 params:
@@ -30,7 +30,7 @@ menus:
 module:
   hugoVersion:
     extended: true
-    min: '0.146.0'
+    min: '0.158.0'
 
 markup:
   goldmark:

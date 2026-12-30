@@ -20,9 +20,9 @@ A high-performance Hugo theme featuring dark mode, fast navigation with Turbo.js
 
 ### Prerequisites
 
-- **Hugo Extended** v0.146.0 or higher
+- **Hugo Extended** v0.158.0 or higher (CI uses v0.173.2)
   - Download: https://gohugo.io/installation/
-  - Must use the Extended version (required for SCSS compilation)
+- [Dart Sass](https://sass-lang.com/install/) on your PATH (CI uses v2.3.0)
 
 ### Installation
 
@@ -66,7 +66,7 @@ Basic `hugo.yaml` configuration:
 
 ```yaml
 baseURL: "https://example.com/"
-languageCode: "en-us"
+locale: "en-US"
 title: "My Site"
 theme: kopi
 outputFormats:

@@ -1,3 +1,5 @@
+@use "variables";
+
 /* --- Widgets --- */
 
 .widget-title {
@@ -275,7 +277,7 @@
     color: var(--text-muted);
 }
 
-@include md {
+@include variables.md {
     .footer-content {
         flex-direction: row;
         justify-content: space-between;
