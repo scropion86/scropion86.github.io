@@ -38,6 +38,7 @@ publishDate: 2026-05-07T11:00:00+03:00
 author: "Mohammed Lotfy"
 cover: "1.png"
 effect: "blue"
+rotation: -7
 # expiryDate: 2030-05-01T11:00:00+07:00
 ---
 
@@ -57,14 +58,17 @@ Here’s how I set up Android Auto in my car.
 
 No template, CSS or data file changes are needed for a new post.
 
-### Choosing the cover and background
+### Choosing the cover, background and rotation
 
-Set either or both fields in the YAML header of `index.md`, between the two `---` lines.
+Set any combination of these optional fields in the YAML header of `index.md`, between the two `---` lines.
 
 ```yaml
 cover: "2.png"
 effect: "aurora"
+rotation: -8
 ```
+
+Set `rotation` in degrees. Positive numbers tilt the cover clockwise and negative numbers tilt it counterclockwise. Decimals such as `-4.5` work too. Use `0` to keep the cover straight or omit the field to use the effect’s default angle. Only the foreground image rotates. Large angles may crop the corners inside the fixed frame.
 
 The cover appears on homepage and topic cards. When the article is featured, its banner uses the same treatment. Screenshots in the article keep their original appearance.
 

@@ -8,6 +8,7 @@ publishDate: 2026-12-30T11:00:00+03:00
 author: "Mohammed Lotfy"
 cover: "4.png"
 effect: "lavender"
+rotation: 11
 # expiryDate: 2030-05-01T11:00:00+07:00
 ---
 

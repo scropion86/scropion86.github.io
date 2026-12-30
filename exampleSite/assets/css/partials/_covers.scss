@@ -17,6 +17,7 @@
         max-height:80%;
         border-radius:9px;
         box-shadow:0 12px 24px #08162d40, 0 2px 5px #08162d24;
+        transform:rotate(var(--cover-rotation, 0deg));
         transition:scale .35s;
     }
     &.portrait-cover .cover-image { max-height:89%; }
@@ -48,7 +49,7 @@
     .cover-image {
         max-width:89%;
         max-height:78%;
-        transform:rotate(-7deg);
+        --cover-rotation:-7deg;
         border:5px solid #101826;
         border-radius:11px;
         box-shadow:0 0 0 1px #ffffff80,0 16px 30px #080f2870;
@@ -57,7 +58,7 @@
         width:45%;
         max-height:none;
         top:9%;
-        transform:rotate(11deg);
+        --cover-rotation:11deg;
         border-radius:19px;
     }
 }
@@ -82,7 +83,7 @@
         radial-gradient(circle at 73% 24%,#fff9be 0 15%,transparent 15.3%),
         linear-gradient(166deg,transparent 55%,#c14265 55.3% 70%,#752d60 70.3%),
         linear-gradient(25deg,#fc6560 20%,#ffc16a 85%);
-    .cover-image { transform:rotate(-4deg); }
+    .cover-image { --cover-rotation:-4deg; }
 }
 .effect-blueprint {
     background-color:#12498f;
@@ -102,7 +103,7 @@
 .effect-paper {
     background:radial-gradient(#c3b8a6 1px,transparent 1px) 0 0 / 13px 13px, #efe7d8;
     .cover-image {
-        transform:rotate(3deg);
+        --cover-rotation:3deg;
         border:6px solid white;
         border-radius:2px;
         box-shadow:1px 6px 12px #47332540;

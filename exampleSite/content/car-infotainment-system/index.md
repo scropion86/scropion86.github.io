@@ -7,6 +7,7 @@ publishDate: 2026-05-07T11:00:00+03:00
 author: "Mohammed Lotfy"
 cover: "images/editorial/navigation.svg"
 effect: "none"
+rotation: 0
 # expiryDate: 2030-05-01T11:00:00+07:00
 ---
 
