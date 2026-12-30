@@ -1,0 +1,38 @@
+{{- $pages := .RegularPagesRecursive -}}
+{{- if .IsHome -}}
+    {{- $pages = site.RegularPages -}}
+{{- else if eq .Kind "taxonomy" -}}
+    {{- /* Collect the articles behind the terms, once per article. */ -}}
+    {{- $pages = slice -}}
+    {{- range .Pages -}}
+        {{- $pages = union $pages .RegularPages -}}
+    {{- end -}}
+{{- end -}}
+{{- /* Posts are index.md bundles or standalone files of a post type. */ -}}
+{{- $pages = where (where $pages "Section" "ne" "authors") "Params.exclude_recent" "ne" true -}}
+{{- $posts := union (where $pages "BundleType" "leaf") (where $pages "Type" "in" (slice "post" "posts" "blog")) -}}
+{{- $posts = sort $posts "PublishDate" "desc" -}}
+{{- $title := site.Title -}}
+{{- if not .IsHome }}{{ $title = printf "%s on %s" .Title site.Title }}{{ end -}}
+{{- $format := "Mon, 02 Jan 2006 15:04:05 -0700" -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ $title }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>Latest posts on {{ $title }}</description>
+    <generator>Hugo</generator>
+    <language>{{ site.Language.Locale }}</language>
+    {{ with .OutputFormats.Get "RSS" }}<atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml"/>{{ end }}
+    {{ with index $posts 0 }}<lastBuildDate>{{ .PublishDate.Format $format }}</lastBuildDate>{{ end }}
+    {{ range $posts }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <guid>{{ .Permalink }}</guid>
+      <pubDate>{{ .PublishDate.Format $format }}</pubDate>
+      <description>{{ .Summary | transform.XMLEscape | safeHTML }}</description>
+    </item>
+    {{ end }}
+  </channel>
+</rss>
