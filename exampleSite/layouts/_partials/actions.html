@@ -1,0 +1,5 @@
+{{ $image := partial "func/GetImage.html" . }}
+<div class="story-actions">
+    <button class="reader-icon btn-bookmark" data-url="{{ .Permalink }}" data-title="{{ .Title }}" data-date="{{ .Date.Format "Jan 02, 2006" }}" data-summary="{{ .Summary | plainify | truncate 120 }}" {{ with $image }}data-image="{{ .Permalink }}"{{ end }} aria-label="Save article" title="Save article">{{ partial "icon.html" "bookmark" }}</button>
+    <button class="reader-icon btn-share-native" data-url="{{ .Permalink }}" data-title="{{ .Title }}" aria-label="Share article" title="Share article">{{ partial "icon.html" "share" }}</button>
+</div>

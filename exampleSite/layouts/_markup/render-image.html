@@ -38,7 +38,9 @@
         </figure>
     {{- else -}}
         {{- /* Process local resources to create responsive <picture> element */ -}}
-        {{- $widths := slice 480 800 1200 -}}
+        {{- $portrait := gt $image.Height $image.Width -}}
+        {{- $widths := cond $portrait (slice 320 640) (slice 480 800 1200) -}}
+        {{- $sizes := cond $portrait "min(280px, 100vw)" "(max-width: 900px) 96vw, 800px" -}}
 
         {{- /* Generate WebP sources */ -}}
         {{- $webp_sources := slice -}}
@@ -55,10 +57,10 @@
             {{- $orig_sources = $orig_sources | append (printf "%s %dw" $resized.Permalink .) -}}
         {{- end -}}
 
-        <figure class="article-image">
+        <figure class="article-image{{ if $portrait }} portrait{{ end }}">
             <picture>
-                <source type="image/webp" srcset="{{ delimit $webp_sources ", " }}">
-                <source type="{{ $image.MediaType }}" srcset="{{ delimit $orig_sources ", " }}">
+                <source sizes="{{ $sizes }}" type="image/webp" srcset="{{ delimit $webp_sources ", " }}">
+                <source sizes="{{ $sizes }}" type="{{ $image.MediaType }}" srcset="{{ delimit $orig_sources ", " }}">
                 <img src="{{ ($image.Resize "800x").Permalink }}" alt="{{ $alt }}" {{ with $title }}title="{{ . }}"{{ end }} width="{{ $image.Width }}" height="{{ $image.Height }}" loading="lazy" decoding="async" class="zoomable" data-full-url="{{ $image.Permalink }}">
             </picture>
             {{- if $title -}}

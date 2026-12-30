@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ or .Site.Language.Locale .Site.Language.Lang }}">
+<html lang="{{ if and .IsPage (eq (partial "func/article.html" .).lang "ar") }}ar{{ else }}{{ .Site.Language.Locale }}{{ end }}">
 <head>
     {{ partial "head.html" . }}
 </head>

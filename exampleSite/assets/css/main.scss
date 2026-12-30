@@ -12,4 +12,5 @@
 @use "partials/radio";
 @use "partials/post";
 @use "partials/search";
-@use "./custom"; /* Custom styles for overrides */
+@use "./custom";
+@use "partials/journal"; /* Custom styles for overrides */

@@ -1,31 +1,11 @@
 .footer-socials {
     display: flex;
-    gap: 1.2rem;
+    flex-wrap: wrap;
+    gap: .8rem 1.2rem;
     align-items: center;
-}
+    font-size: .9rem;
+    font-weight: 600;
 
-.footer-socials a {
-    color: inherit;
-    font-size: 1.2rem;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.footer-socials a:hover {
-    opacity: 0.7;
-    transform: translateY(-2px);
-}
-.footer-socials {
-    display: flex !important;
-    flex-direction: row !important;
-    gap: 1rem;
-    align-items: center;
-}
-
-.footer-socials a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: inherit;
-    font-size: 1.1rem;
-    text-decoration: none;
+    a { color: inherit; }
+    a:hover { text-decoration: underline; text-underline-offset: .25em; }
 }

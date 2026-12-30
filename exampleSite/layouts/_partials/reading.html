@@ -1,0 +1,21 @@
+{{ $info := partial "func/article.html" . }}
+<aside class="reading-rail">
+    {{ if .Fragments.Headings }}
+    <div class="contents">
+        <h2>{{ if $info.rtl }}في هذا المقال{{ else }}On this page{{ end }}</h2>
+        {{ .TableOfContents }}
+    </div>
+    {{ end }}
+    <div class="more-reading">
+        <h2>{{ if $info.rtl }}اقرأ أيضًا{{ else }}More articles{{ end }}</h2>
+        {{ $others := where (where (where site.RegularPages "Section" "!=" "authors") "Title" "!=" "About") "RelPermalink" "!=" .RelPermalink }}
+        {{ range first 3 $others }}
+        <a href="{{ .RelPermalink }}">
+            {{ with partial "func/GetImage.html" . }}
+                {{ if ne .MediaType.SubType "svg" }}<img loading="lazy" src="{{ (.Fill "164x132 webp").RelPermalink }}" width="82" height="66" alt="">{{ end }}
+            {{ end }}
+            <span dir="auto">{{ .Title }}</span>
+        </a>
+        {{ end }}
+    </div>
+</aside>

@@ -1,35 +1,26 @@
 <header class="site-header">
-    <div class="header-inner">
-        <button class="menu-toggle" id="menuToggle" aria-label="Menu">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-        </button>
-
-        <a href="{{ .Site.Home.Permalink }}" class="logo">{{ .Site.Title }}</a>
-
-        <nav>
+    <div class="container header-inner">
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">{{ partial "icon.html" "menu" }}</button>
+        <a href="{{ site.Home.RelPermalink }}" class="logo" aria-label="{{ site.Title }}">
+            <svg width="36" height="35" viewBox="0 0 36 35" aria-hidden="true" fill="currentColor">
+                <path d="M9 2h27l-6 7H3zM9 14h21l-6 7H3zM9 26h27l-6 7H3z"/>
+            </svg>{{ strings.TrimSuffix " Blog" site.Title }}
+        </a>
+        <nav aria-label="Main">
             <ul class="nav-links" id="navLinks">
-                {{ $currentPage := . }}
-                {{ range .Site.Menus.main }}
-                    {{ $active := or ($currentPage.IsMenuCurrent "main" .) ($currentPage.HasMenuCurrent "main" .) }}
-                    {{ $activeClass := cond $active "active" "" }}
-                    {{ if .HasChildren }}
-                    <li class="dropdown">
-                        <a href="{{ if .Page }}{{ .Page.Permalink }}{{ else }}{{ .URL }}{{ end }}" class="dropdown-toggle {{ $activeClass }}">{{ .Name }}</a>
-                        <ul class="dropdown-menu">
-                            {{ range .Children }}
-                            <li><a href="{{ if .Page }}{{ .Page.Permalink }}{{ else }}{{ .URL }}{{ end }}" class="{{ if $currentPage.IsMenuCurrent "main" . }}active{{ end }}">{{ .Name }}</a></li>
-                            {{ end }}
-                        </ul>
-                    </li>
-                    {{ else }}
-                    <li><a href="{{ if .Page }}{{ .Page.Permalink }}{{ else }}{{ .URL }}{{ end }}" class="{{ $activeClass }}">{{ .Name }}</a></li>
-                    {{ end }}
-                {{ end }}
+                {{- range site.Menus.main }}
+                <li><a href="{{ .URL }}" {{ if or ($.IsMenuCurrent "main" .) (and (eq .Name "Topics") (in (slice "term" "taxonomy") $.Kind)) }}aria-current="page"{{ end }}>{{ .Name }}</a></li>
+                {{- end }}
             </ul>
         </nav>
-
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode" style="background:none; border:none; cursor:pointer; color:var(--text-main); padding: 5px;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </button>
+        <div class="reader-tools">
+            <form class="top-search" action="{{ "search/" | relURL }}" role="search">
+                <button aria-label="Search articles">{{ partial "icon.html" "search" }}</button>
+                <input type="search" name="q" placeholder="Search articles" aria-label="Search articles" minlength="2">
+                <kbd>/</kbd>
+            </form>
+            <a class="reader-icon" href="{{ "library/" | relURL }}" aria-label="Saved articles" title="Saved articles">{{ partial "icon.html" "bookmark" }}</a>
+            <button class="reader-icon" id="themeToggle" aria-label="Toggle colour theme" title="Toggle colour theme">{{ partial "icon.html" "moon" }}{{ partial "icon.html" "sun" }}</button>
+        </div>
     </div>
 </header>

@@ -15,16 +15,11 @@ menus:
     - name: 'Home'
       pageRef: '/'
       weight: 10
-    # - name: 'Topics'
-    #   identifier: 'topics'
-    #   url: '#'
-    #   weight: 20
-    #- name: 'Hugo'
-    #  parent: 'topics'
-    #  pageRef: '/hugo'
-    #  weight: 10
+    - name: 'Topics'
+      pageRef: '/tags'
+      weight: 20
     - name: 'About'
-      url: '/about'
+      pageRef: '/about'
       weight: 30
 
 module:

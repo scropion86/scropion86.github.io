@@ -14,6 +14,47 @@ Complete guide for creating and managing content in the Kopi theme.
 
 ## Creating Posts
 
+### Publishing on Edge & Logic
+
+Create a folder under `exampleSite/content/` for each post. Its name becomes the URL.
+Keep the article and its numbered images together.
+
+```text
+exampleSite/content/my-post-en/
+├── index.md
+├── 1.png
+└── 2.png
+```
+
+Use the same Markdown format as the Coolray posts. For example, put this in `index.md` and adjust both dates before publishing.
+
+```markdown
+---
+title: "My Infotainment System and Android Auto"
+date: 2026-05-07T11:00:00+03:00
+draft: false
+tags: ["Infotainment", "Android Auto", "Car Technology"]
+publishDate: 2026-05-07T11:00:00+03:00
+author: "Mohammed Lotfy"
+# expiryDate: 2030-05-01T11:00:00+07:00
+---
+
+Here’s how I set up Android Auto in my car.
+
+![The dashboard](1.png)
+
+## Connecting my phone
+
+![Connection settings](2.png)
+```
+
+- The newest published post appears at the top of the homepage. Hugo skips drafts and future posts in the production build.
+- The homepage uses the opening text and `1.png` automatically. Optionally set `summary` in the header or add a separate `cover.png`. Posts without images also work.
+- To link translations, use sibling folders like `my-post-en` and `my-post-ar`. Each needs its own `index.md` and any images it references. You can publish either language first. Both links appear once both posts are published.
+- A standalone article can use any folder name. Arabic titles and the `-ar` suffix enable right-to-left reading. Set `dir: rtl` or `dir: ltr` to override the choice.
+
+No template, CSS or data file changes are needed for a new post.
+
 ### Using Hugo Generator
 
 ```bash

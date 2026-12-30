@@ -7,6 +7,7 @@ const saveBookmarks = (bookmarks) => localStorage.setItem('kopi_bookmarks', JSON
 const updateButtonState = (btn) => {
     const bookmarks = getBookmarks();
     const svg = btn.querySelector('svg');
+    btn.setAttribute('aria-pressed', String(bookmarks.some(b => b.url === btn.dataset.url)));
     if (bookmarks.some(b => b.url === btn.dataset.url)) {
         btn.classList.add('saved');
         if(svg) svg.style.fill = 'currentColor';
@@ -32,12 +33,15 @@ function renderLibrary() {
         return;
     }
     
-    container.innerHTML = bookmarks.map((post, index) => `
+    const escape = value => String(value || '').replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    container.innerHTML = bookmarks.map(({title,url,date,summary,image}) => ({
+        title: escape(title), url: escape(url), date: escape(date), summary: escape(summary), image: escape(image)
+    })).map((post, index) => `
         <article class="post-card ${!post.image ? 'text-only' : ''}">
             ${post.image ? `<img src="${post.image}" class="post-image" alt="${post.title}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>` : ''}
             <div class="post-content">
                 <div class="post-meta">${post.date}</div>
-                <h2 class="post-title"><a href="${post.url}">${post.title}</a></h2>
+                <h2 class="post-title" dir="auto"><a href="${post.url}">${post.title}</a></h2>
                 ${!post.image ? `<p class="post-excerpt">${post.summary}</p>` : ''}
                 <div class="post-footer" style="margin-top: auto; width: 100%;">
                     <a href="${post.url}" class="btn" style="border:none; padding-left:0; color:var(--accent);">Read Article →</a>

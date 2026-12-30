@@ -30,7 +30,7 @@ export function initSearch() {
         
         clearTimeout(debounceTimer);
         debounceTimer = setTimeout(() => {
-            if (query.length > 2) {
+            if (query.length >= 2) {
                 updateTitle(query);
                 const url = new URL(window.location);
                 url.searchParams.set('q', query);
@@ -77,9 +77,8 @@ export function initSearch() {
         searchResults.classList.add('active');
     }
 
-    document.addEventListener('click', (e) => {
-        if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
-            searchResults.classList.remove('active');
-        }
-    });
+    document.addEventListener('turbo:before-cache', () => {
+        clearTimeout(debounceTimer);
+        worker.terminate();
+    }, { once: true });
 }

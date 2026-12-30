@@ -1,42 +1,57 @@
+// Bind document shortcuts once, including across Turbo page restores.
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+        document.querySelector('#navLinks')?.classList.remove('active');
+        document.querySelector('#menuToggle')?.setAttribute('aria-expanded','false');
+    }
+    if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey ||
+        event.target.closest('input,textarea,select,[contenteditable]')) return;
+    const search = document.querySelector('#searchInput, .top-search input');
+    if (search?.offsetWidth) {
+        event.preventDefault();
+        search.focus();
+    }
+});
+
+document.addEventListener('click', event => {
+    const nav = document.querySelector('#navLinks');
+    const toggle = document.querySelector('#menuToggle');
+    if (nav && toggle) {
+        const expand = toggle.contains(event.target) && !nav.classList.contains('active');
+        toggle.setAttribute('aria-expanded', String(expand));
+        nav.classList.toggle('active', expand);
+    }
+    const filter = event.target.closest('[data-language]');
+    if (filter) {
+        for (const button of filter.parentElement.children)
+            button.setAttribute('aria-pressed', String(button === filter));
+        for (const card of document.querySelectorAll('.journal .story')) {
+            card.hidden = filter.dataset.language !== 'all' && card.dataset.lang !== filter.dataset.language;
+        }
+    }
+});
+
+let observer;
 export function initNavigation() {
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    const dropdowns = document.querySelectorAll('.dropdown');
-
-    function toggleMenu() {
-        navLinks.classList.toggle('active');
-        if(navLinks.classList.contains('active')) {
-            menuToggle.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
-        } else {
-            menuToggle.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
-        }
+    const languages = document.querySelector('.languages');
+    if (languages) {
+        const cards = document.querySelectorAll('.journal .story');
+        languages.hidden = new Set(Array.from(cards, card => card.dataset.lang)).size < 2;
     }
-
-    if(menuToggle && navLinks) {
-        menuToggle.addEventListener('click', (e) => {
-            e.stopPropagation();
-            toggleMenu();
-        });
+    observer?.disconnect();
+    const links = document.querySelectorAll('.contents a[href^="#"]');
+    if (!links.length) return;
+    observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            for (const link of links) {
+                if (decodeURIComponent(link.hash.slice(1)) === entry.target.id) link.setAttribute('aria-current','location');
+                else link.removeAttribute('aria-current');
+            }
+        }
+    }, {rootMargin:'-10% 0px -55%'});
+    for (const link of links) {
+        const section = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+        if (section) observer.observe(section);
     }
-
-    dropdowns.forEach(dropdown => {
-        const link = dropdown.querySelector('.dropdown-toggle');
-        if(link) {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation(); 
-                dropdowns.forEach(other => { if (other !== dropdown) other.classList.remove('active'); });
-                dropdown.classList.toggle('active');
-            });
-        }
-    });
-
-    document.addEventListener('click', (e) => {
-        if (navLinks && navLinks.classList.contains('active') && !navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
-            toggleMenu();
-        }
-        dropdowns.forEach(dropdown => {
-            if (dropdown.classList.contains('active') && !dropdown.contains(e.target)) dropdown.classList.remove('active');
-        });
-    });
 }

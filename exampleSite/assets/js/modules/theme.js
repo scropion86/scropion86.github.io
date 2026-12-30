@@ -1,19 +1,15 @@
-export function initTheme() {
-    const themeToggle = document.getElementById('themeToggle');
-    const htmlElement = document.documentElement;
-    
-    if(themeToggle) {
-        themeToggle.addEventListener('click', () => {
-            const currentTheme = htmlElement.getAttribute('data-theme');
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-            htmlElement.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-        });
-    }
+const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+function applyTheme() {
+    document.documentElement.dataset.theme = localStorage.getItem('theme') || (scheme.matches ? 'dark' : 'light');
+}
+scheme.addEventListener('change', applyTheme);
 
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-        if (!localStorage.getItem('theme')) {
-            htmlElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
-        }
-    });
+export function initTheme() {
+    applyTheme();
+    const button = document.getElementById('themeToggle');
+    if (button) button.onclick = () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyTheme();
+    };
 }

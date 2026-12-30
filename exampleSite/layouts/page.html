@@ -1,120 +1,37 @@
 {{ define "main" }}
-<!-- Breadcrumb Navigation -->
-{{ partial "breadcrumb.html" . }}
-
-<div class="content-grid">
-    
+{{ $info := partial "func/article.html" . }}
+<div class="reading-page" lang="{{ $info.lang }}" dir="{{ if $info.rtl }}rtl{{ else }}ltr{{ end }}">
     <main>
         <article>
-            <!-- Article Header -->
             <header class="article-header">
-                <div class="article-meta">{{ .Date.Format "Jan 02, 2006" }} • {{ .ReadingTime }} min read</div>
+                <div class="article-meta">
+                    {{ with index (.GetTerms "tags") 0 }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+                    {{ if not .Date.IsZero }}<time dir="ltr">{{ .Date.Format "Jan 2, 2006" }}</time>{{ end }}
+                    <span>{{ .ReadingTime }} {{ if $info.rtl }}{{ if and (gt .ReadingTime 2) (lt .ReadingTime 11) }}دقائق{{ else }}دقيقة{{ end }} للقراءة{{ else }}min read{{ end }}</span>
+                </div>
                 <h1 class="article-title">{{ .Title }}</h1>
-                
-                {{ $siteAuthor := .Site.Params.author }}
-                {{ $authors := .Params.authors }}
-                {{ if not $authors }}
-                    {{ if .Params.author }}
-                        {{ $authors = (slice .Params.author) }}
-                    {{ else if $siteAuthor.name }}
-                        {{ $authors = (slice $siteAuthor.name) }}
-                    {{ end }}
-                {{ end }}
-                {{/* Make avatar+info clickable when there's exactly one author and an author page exists */}}
-                {{ $singleAuthor := and $authors (eq (len $authors) 1) }}
-                {{ $firstAuthor := "" }}
-                {{ if $singleAuthor }}
-                    {{ $firstAuthor = index $authors 0 }}
-                    {{ $firstAp := site.GetPage (printf "authors/%s" ($firstAuthor | urlize)) }}
-                    {{ if $firstAp }}
-                        <a class="author-block" href="{{ $firstAp.Permalink }}">
-                            <div class="author-avatar">
-                                {{ with (or $firstAp.Params.avatar_local $firstAp.Params.avatar) }}
-                                    <img src="{{ . }}" alt="{{ $firstAuthor }}" />
-                                {{ end }}
-                            </div>
-                            <div class="author-info">
-                                <h5>{{ $firstAuthor }}</h5>
-                                <span class="author-role">{{ $firstAp.Params.role }}</span>
-                            </div>
-                        </a>
-                    {{ else }}
-                        <div class="author-block">
-                            <div class="author-avatar">
-                                {{ $firstAp := site.GetPage (printf "authors/%s" ($firstAuthor | urlize)) }}
-                                {{ with (or $firstAp.Params.avatar_local $firstAp.Params.avatar) }}
-                                    <img src="{{ . }}" alt="{{ $firstAuthor }}" />
-                                {{ end }}
-                            </div>
-                            <div class="author-info">
-                                {{ range $i, $a := $authors }}
-                                    {{ $ap := site.GetPage (printf "authors/%s" ($a | urlize)) }}
-                                    <h5 style="display: inline;">
-                                        {{ if $ap }}
-                                            <a href="{{ $ap.Permalink }}">{{ $a }}</a>
-                                        {{ else if $siteAuthor.link }}
-                                            <a href="{{ $siteAuthor.link }}">{{ $a }}</a>
-                                        {{ else }}
-                                            {{ $about := site.GetPage "/about" }}
-                                            {{ if $about }}
-                                                <a href="{{ $about.Permalink }}">{{ $a }}</a>
-                                            {{ else }}
-                                                {{ $a }}
-                                            {{ end }}
-                                        {{ end }}
-                                    </h5>
-                                    {{ if $ap }}
-                                        <span class="author-role">{{ $ap.Params.role }}</span>
-                                    {{ else if $siteAuthor.role }}
-                                        <span class="author-role">{{ $siteAuthor.role }}</span>
-                                    {{ end }}
-                                    {{ if lt (add $i 1) (len $authors) }}, {{ end }}
-                                {{ end }}
-                            </div>
-                        </div>
-                    {{ end }}
-                {{ else }}
-                    <div class="author-block">
-                        <div class="author-avatar">
-                            {{ if $authors }}
-                                {{ $firstA := index $authors 0 }}
-                                {{ $firstAp := site.GetPage (printf "authors/%s" ($firstA | urlize)) }}
-                                {{ with (or $firstAp.Params.avatar_local $firstAp.Params.avatar) }}
-                                    <img src="{{ . }}" alt="{{ $firstA }}" />
+                <div class="byline">
+                    {{ $authors := .Params.authors | default (slice (.Params.author | default site.Params.author.name)) }}
+                    {{ range $authors }}
+                        {{ $profile := site.GetPage (printf "/authors/%s" (. | urlize)) }}
+                        {{ if $profile }}<a class="author-block" href="{{ $profile.RelPermalink }}">{{ else }}<div class="author-block">{{ end }}
+                            {{ with $profile }}
+                                {{ with or .Params.avatar_local .Params.avatar }}
+                                    <div class="author-avatar"><img src="{{ . }}" alt=""></div>
                                 {{ end }}
                             {{ end }}
-                        </div>
-                        <div class="author-info">
-                            {{ if $authors }}
-                                {{ range $i, $a := $authors }}
-                                    {{ $ap := site.GetPage (printf "authors/%s" ($a | urlize)) }}
-                                    <h5 style="display: inline;">
-                                        {{ if $ap }}
-                                            <a href="{{ $ap.Permalink }}">{{ $a }}</a>
-                                        {{ else if $siteAuthor.link }}
-                                            <a href="{{ $siteAuthor.link }}">{{ $a }}</a>
-                                        {{ else }}
-                                            {{ $about := site.GetPage "/about" }}
-                                            {{ if $about }}
-                                                <a href="{{ $about.Permalink }}">{{ $a }}</a>
-                                            {{ else }}
-                                                {{ $a }}
-                                            {{ end }}
-                                        {{ end }}
-                                    </h5>
-                                    {{ if $ap }}
-                                        <span class="author-role">{{ $ap.Params.role }}</span>
-                                    {{ else if $siteAuthor.role }}
-                                        <span class="author-role">{{ $siteAuthor.role }}</span>
-                                    {{ end }}
-                                    {{ if lt (add $i 1) (len $authors) }}, {{ end }}
-                                {{ end }}
-                            {{ else }}
-                                <h5>{{ $siteAuthor.name }}</h5>
-                                <span>{{ $siteAuthor.role | default "Editor in Chief" }}</span>
-                            {{ end }}
-                        </div>
-                    </div>
+                            <div class="author-info">
+                                <h5>{{ . }}</h5>
+                                {{ with $profile }}<span class="author-role">{{ .Params.role }}</span>{{ end }}
+                            </div>
+                        {{ if $profile }}</a>{{ else }}</div>{{ end }}
+                    {{ end }}
+                    {{ partial "actions.html" . }}
+                </div>
+                {{ with $info.translation }}
+                    {{ with site.GetPage . }}
+                    <a class="translation" href="{{ .RelPermalink }}" dir="auto">{{ if $info.rtl }}Read in English{{ else }}اقرأ بالعربية{{ end }}</a>
+                    {{ end }}
                 {{ end }}
             </header>
             <!-- Article Content -->
@@ -126,7 +43,7 @@
             <footer class="article-footer">
                 {{ with .GetTerms "tags" }}
                 <div class="article-tags">
-                    <strong>Tags:</strong>
+                    <strong>{{ if $info.rtl }}المواضيع{{ else }}Topics{{ end }}</strong>
                     {{ range . }}
                     <a href="{{ .Permalink }}" class="tag-pill">{{ .LinkTitle }}</a>
                     {{ end }}
@@ -168,20 +85,18 @@
             {{ with $pages.Prev . }}
             <a href="{{ .Permalink }}" class="nav-link prev">
                 <span class="nav-label">← Previous</span>
-                <span class="nav-title">{{ .Title }}</span>
+                <span class="nav-title" dir="auto">{{ .Title }}</span>
             </a>
             {{ end }}
             {{ with $pages.Next . }}
             <a href="{{ .Permalink }}" class="nav-link next">
                 <span class="nav-label">Next →</span>
-                <span class="nav-title">{{ .Title }}</span>
+                <span class="nav-title" dir="auto">{{ .Title }}</span>
             </a>
             {{ end }}
         </nav>
     </main>
 
-    <div id="persistent-sidebar" data-turbo-permanent>
-        {{ partial "sidebar.html" . }}
-    </div>
+    {{ partial "reading.html" . }}
 </div>
 {{ end }}

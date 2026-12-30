@@ -1,0 +1,11 @@
+{{- $slug := path.Base .RelPermalink -}}
+{{- $art := index hugo.Data.covers $slug | default dict -}}
+{{- $rtl := or (strings.HasSuffix $slug "-ar") (gt (len (findRE "[ء-ي]" .Title)) 0) -}}
+{{- with .Params.dir }}{{ $rtl = eq . "rtl" }}{{ end -}}
+{{- $translation := "" -}}
+{{- if strings.HasSuffix $slug "-en" -}}
+    {{- $translation = printf "%s-ar" (strings.TrimSuffix "-en" $slug) -}}
+{{- else if strings.HasSuffix $slug "-ar" -}}
+    {{- $translation = printf "%s-en" (strings.TrimSuffix "-ar" $slug) -}}
+{{- end -}}
+{{- return (dict "rtl" $rtl "lang" (cond $rtl "ar" "en") "art" $art "translation" $translation) -}}
