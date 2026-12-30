@@ -13,4 +13,5 @@
 @use "partials/post";
 @use "partials/search";
 @use "./custom";
-@use "partials/journal"; /* Custom styles for overrides */
+@use "partials/covers";
+@use "partials/journal";

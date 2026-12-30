@@ -1,8 +1,20 @@
-{{- $image := .Resources.GetMatch "{featured,cover}*.{jpg,jpeg,png,webp}" -}}
+{{- /* An explicit cover takes precedence over automatic bundle names. */ -}}
+{{- $image := false -}}
+{{- with .Params.cover -}}
+    {{- if and (eq (printf "%T" .) "string") (findRE "(?i)[.](png|jpe?g|webp|gif|svg)$" .) -}}
+        {{- $image = or ($.Resources.Get .) (resources.Get .) -}}
+    {{- end -}}
+    {{- if not $image -}}
+        {{- warnf "%s: cover %q unavailable, using automatic image selection" $.RelPermalink . -}}
+    {{- end -}}
+{{- end -}}
+{{- if not $image -}}
+    {{- $image = .Resources.GetMatch "{featured,cover}*.{jpg,jpeg,png,webp,gif,svg}" -}}
+{{- end -}}
 {{- if and (not $image) .Params.image -}}
     {{- $image = or (.Resources.GetMatch .Params.image) (resources.Get .Params.image) -}}
 {{- end -}}
 {{- if not $image -}}
-    {{- $image = or (.Resources.GetMatch "1.{png,jpg,jpeg,webp}") (.Resources.GetMatch "*.{png,jpg,jpeg,webp,gif,svg}") -}}
+    {{- $image = or (.Resources.GetMatch "1.{png,jpg,jpeg,webp,gif,svg}") (.Resources.GetMatch "*.{png,jpg,jpeg,webp,gif,svg}") -}}
 {{- end -}}
 {{- return $image -}}

@@ -36,6 +36,8 @@ draft: false
 tags: ["Infotainment", "Android Auto", "Car Technology"]
 publishDate: 2026-05-07T11:00:00+03:00
 author: "Mohammed Lotfy"
+cover: "1.png"
+effect: "blue"
 # expiryDate: 2030-05-01T11:00:00+07:00
 ---
 
@@ -54,6 +56,37 @@ Here’s how I set up Android Auto in my car.
 - A standalone article can use any folder name. Arabic titles and the `-ar` suffix enable right-to-left reading. Set `dir: rtl` or `dir: ltr` to override the choice.
 
 No template, CSS or data file changes are needed for a new post.
+
+### Choosing the cover and background
+
+Set either or both fields in the YAML header of `index.md`, between the two `---` lines.
+
+```yaml
+cover: "2.png"
+effect: "aurora"
+```
+
+The cover appears on homepage and topic cards. When the article is featured, its banner uses the same treatment. Screenshots in the article keep their original appearance.
+
+Hugo looks for the named file beside `index.md` first, then in `exampleSite/assets/`. For example, `images/editorial/navigation.svg` uses the shared map illustration. You can use PNG, JPG, WebP, GIF or SVG files. A cover can be separate from the images in the article.
+
+If you omit `cover`, Hugo checks for a file starting with `featured` or `cover`, then the existing `image` field, then `1.png` or another available image. If the named cover is missing, Hugo warns and follows the same fallback order. Posts with no images still display their text.
+
+| `effect` | Appearance |
+| --- | --- |
+| `none` | Plain image. This is the default and the fallback for an unknown name. |
+| `blue` | Blue contour lines and an angled device frame |
+| `lavender` | Purple contour lines and an angled device frame |
+| `aurora` | Teal and midnight blue with a band of light |
+| `sunset` | Warm orange sky, sun and layered hills |
+| `blueprint` | Blue drafting grid with a fine outline |
+| `graphite` | Charcoal with diagonal pinstripes |
+| `paper` | White photo border on dotted cream paper |
+| `blur` | A blurred copy of the selected image behind the sharp original |
+
+For portrait screenshots, `blue` and `lavender` show a close-up of the phone. Choose `aurora` or `none` to show the entire screenshot.
+
+The English Coolray post uses `banner: "coolray"` for its illustrated homepage banner. Its `cover` and `effect` still control its card. Remove the `banner` line to use the card design in both places. The optional `bannerTitle` and `bannerIntro` fields change only the featured text.
 
 ### Using Hugo Generator
 

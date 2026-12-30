@@ -28,8 +28,9 @@
         {{ $image := partial "func/GetImage.html" . }}
         <div class="widget-recent-post-item {{ if not $image }}no-image{{ end }}">
             {{ if $image }}
-                {{ $thumb := $image.Resize "120x webp" }}
-                <img src="{{ $thumb.Permalink }}" alt="{{ .Title }}" loading="lazy" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}">
+                {{ $thumb := $image }}
+                {{ if ne $image.MediaType.SubType "svg" }}{{ $thumb = $image.Resize "120x webp" }}{{ end }}
+                <img src="{{ $thumb.Permalink }}" alt="{{ .Title }}" loading="lazy" width="120">
             {{ end }}
 
             <div class="widget-recent-post-content">

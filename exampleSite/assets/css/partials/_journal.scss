@@ -25,7 +25,6 @@ a:focus-visible,button:focus-visible { outline:3px solid var(--accent); outline-
 .lead-copy { grid-area:1/1; padding:clamp(32px,4vw,58px); max-width:830px; overflow-wrap:anywhere; }
 .with-cover { grid-template-columns:1fr 1fr; }
 .lead-cover { grid-area:1/2; padding:24px; }
-.lead-cover img { width:100%; max-height:380px; object-fit:contain; }
 .scenic { background:var(--mist); }
 .scenic .lead-copy { width:51%; padding-right:0; }
 .landscape { position:absolute; inset:0 0 0 auto; width:70%; z-index:-1; overflow:hidden; }
@@ -67,15 +66,6 @@ a:focus-visible,button:focus-visible { outline:3px solid var(--accent); outline-
 .languages [aria-pressed=true] { background:var(--bg-card); color:var(--accent); box-shadow:0 1px 5px #0c315620; }
 .story-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px 25px; }
 .story { min-width:0; display:flex; flex-direction:column; }
-.story .artwork { position:relative; display:grid; place-items:center; aspect-ratio:1.78; border-radius:17px; overflow:hidden; background:var(--soft); isolation:isolate; }
-.artwork img { position:absolute; width:100%; height:100%; object-fit:contain; border-radius:0; transition:scale .35s; }
-.story:has(a:hover) .artwork img { scale:1.035; }
-.artwork.navigation img { object-fit:cover; }
-.artwork.dashboard { background:linear-gradient(126deg,#182449,#3f66bc 63%,#97c8ff); }
-.artwork.companion { background:linear-gradient(130deg,#c5bdfb,#9d85ee 50%,#ded6ff); }
-.artwork:has(.device):before { content:''; position:absolute; inset:-60%; background:repeating-radial-gradient(ellipse at 28% 20%,transparent 0 21px,#ffffff30 22px,transparent 23px); transform:rotate(-18deg); }
-.artwork .device { width:89%; height:auto; object-fit:initial; transform:rotate(-7deg); border:5px solid #101826; border-radius:11px; box-shadow:0 0 0 1px #ffffff80,0 16px 30px #080f2870; }
-.companion .device { width:45%; top:9%; transform:rotate(11deg); border-radius:19px; }
 .story-info { padding:19px 2px 10px; }
 .story-topic { color:var(--text-muted); gap:11px; font-size:.8rem; font-weight:600; }
 .story-topic a { color:var(--accent); font-weight:750; }
@@ -119,7 +109,7 @@ a:focus-visible,button:focus-visible { outline:3px solid var(--accent); outline-
     .scenic h1 { font-size:1.75rem; }
 }
 @media(max-width:620px){.story-grid{grid-template-columns:1fr;gap:23px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.artwork img{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.artwork .cover-image{transition:none}}
 
 /* Long-form pages */
 .reading-page {

@@ -12,7 +12,9 @@
         {{ range first 3 $others }}
         <a href="{{ .RelPermalink }}">
             {{ with partial "func/GetImage.html" . }}
-                {{ if ne .MediaType.SubType "svg" }}<img loading="lazy" src="{{ (.Fill "164x132 webp").RelPermalink }}" width="82" height="66" alt="">{{ end }}
+                {{ $thumb := . }}
+                {{ if ne .MediaType.SubType "svg" }}{{ $thumb = .Fill "164x132 webp" }}{{ end }}
+                <img loading="lazy" src="{{ $thumb.RelPermalink }}" width="82" height="66" alt="">
             {{ end }}
             <span dir="auto">{{ .Title }}</span>
         </a>

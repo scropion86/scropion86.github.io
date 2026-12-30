@@ -4,7 +4,7 @@
 {{ range findRE "(?s)<p>.+?</p>" .Summary }}
     {{ with . | plainify | strings.TrimSpace }}{{ $intro = . }}{{ break }}{{ end }}
 {{ end }}
-{{ $scenic := eq $info.art.art "dashboard" }}
+{{ $scenic := eq .Params.banner "coolray" }}
 <article class="lead-story {{ if $scenic }}scenic{{ else if $image }}with-cover{{ end }}">
     {{ if $scenic }}
     <a class="landscape" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
@@ -13,13 +13,13 @@
     </a>
     {{ else }}{{ with $image }}
     <a class="lead-cover" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
-        <img src="{{ if eq .MediaType.SubType "svg" }}{{ .RelPermalink }}{{ else }}{{ (.Fit "1280x960 webp q88").RelPermalink }}{{ end }}" alt="" fetchpriority="high">
+        {{ partial "cover.html" (dict "page" $ "image" . "featured" true "loading" "eager") }}
     </a>
     {{ end }}{{ end }}
     <div class="lead-copy">
         <div class="eyebrow">{{ partial "icon.html" "spark" }} Featured article</div>
-        <h1 dir="auto" lang="{{ $info.lang }}"><a href="{{ .RelPermalink }}">{{ $info.art.headline | default .Title }}</a></h1>
-        <p dir="auto" lang="{{ $info.lang }}">{{ $info.art.intro | default ($intro | truncate 160) }}</p>
+        <h1 dir="auto" lang="{{ $info.lang }}"><a href="{{ .RelPermalink }}">{{ .Params.bannerTitle | default .Title }}</a></h1>
+        <p dir="auto" lang="{{ $info.lang }}">{{ .Params.bannerIntro | default ($intro | truncate 160) }}</p>
         <div class="lead-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time><span>·</span>{{ partial "icon.html" "clock" }} {{ .ReadingTime }} min read</div>
         <div class="lead-buttons">
             <a href="{{ .RelPermalink }}" class="read-link">{{ if $info.rtl }}اقرأ المقال{{ else }}Read article{{ end }} {{ partial "icon.html" "arrow" }}</a>

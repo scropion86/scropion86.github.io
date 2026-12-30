@@ -1,0 +1,119 @@
+// A shared 16:9 canvas keeps cards aligned across different source ratios.
+.artwork {
+    position:relative;
+    display:grid;
+    place-items:center;
+    isolation:isolate;
+    overflow:hidden;
+    aspect-ratio:16/9;
+    border-radius:17px;
+    background:var(--soft);
+
+    .cover-image {
+        position:absolute;
+        width:auto;
+        height:auto;
+        max-width:83%;
+        max-height:80%;
+        border-radius:9px;
+        box-shadow:0 12px 24px #08162d40, 0 2px 5px #08162d24;
+        transition:scale .35s;
+    }
+    &.portrait-cover .cover-image { max-height:89%; }
+}
+.story:has(a:hover) .cover-image { scale:1.035; }
+
+.effect-none .cover-image {
+    width:100%;
+    height:100%;
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+    box-shadow:none;
+    border-radius:0;
+}
+.effect-none.portrait-cover .cover-image { max-height:100%; }
+
+// The two original device covers share the same contour lines.
+.effect-blue { background:linear-gradient(126deg,#182449,#3f66bc 63%,#97c8ff); }
+.effect-lavender { background:linear-gradient(130deg,#c5bdfb,#9d85ee 50%,#ded6ff); }
+.effect-blue, .effect-lavender {
+    &::before {
+        content:"";
+        position:absolute;
+        inset:-60%;
+        background:repeating-radial-gradient(ellipse at 28% 20%,transparent 0 21px,#ffffff30 22px,transparent 23px);
+        transform:rotate(-18deg);
+    }
+    .cover-image {
+        max-width:89%;
+        max-height:78%;
+        transform:rotate(-7deg);
+        border:5px solid #101826;
+        border-radius:11px;
+        box-shadow:0 0 0 1px #ffffff80,0 16px 30px #080f2870;
+    }
+    &.portrait-cover .cover-image {
+        width:45%;
+        max-height:none;
+        top:9%;
+        transform:rotate(11deg);
+        border-radius:19px;
+    }
+}
+
+.effect-aurora {
+    background:
+        radial-gradient(ellipse at 95% 90%,#a0fff2 0,transparent 48%),
+        radial-gradient(ellipse at 8% 0,#63edc6 0,transparent 54%),
+        linear-gradient(130deg,#186473,#1b2459 65%,#116b78);
+    &::before {
+        content:"";
+        position:absolute;
+        width:132%;
+        height:58%;
+        border-radius:50%;
+        transform:rotate(-27deg);
+        box-shadow:0 -3px 16px #97ffea88, 0 -23px 52px #32dfbd90, inset 0 6px 24px #83f2ff55;
+    }
+}
+.effect-sunset {
+    background:
+        radial-gradient(circle at 73% 24%,#fff9be 0 15%,transparent 15.3%),
+        linear-gradient(166deg,transparent 55%,#c14265 55.3% 70%,#752d60 70.3%),
+        linear-gradient(25deg,#fc6560 20%,#ffc16a 85%);
+    .cover-image { transform:rotate(-4deg); }
+}
+.effect-blueprint {
+    background-color:#12498f;
+    background-image:
+        linear-gradient(#cef1ff38 1px,transparent 1px),
+        linear-gradient(90deg,#cef1ff38 1px,transparent 1px),
+        linear-gradient(125deg,#0c3267,#1679bf);
+    background-size:24px 24px,24px 24px,100% 100%;
+    .cover-image { outline:1px solid #acddffb0; outline-offset:5px; }
+}
+.effect-graphite {
+    background:
+        repeating-linear-gradient(135deg,#ffffff09 0 1px,transparent 1px 6px),
+        linear-gradient(125deg,#535867,#151923 47%,#373a44);
+    .cover-image { box-shadow:0 0 0 1px #ffffff42,0 12px 24px #0008; }
+}
+.effect-paper {
+    background:radial-gradient(#c3b8a6 1px,transparent 1px) 0 0 / 13px 13px, #efe7d8;
+    .cover-image {
+        transform:rotate(3deg);
+        border:6px solid white;
+        border-radius:2px;
+        box-shadow:1px 6px 12px #47332540;
+    }
+}
+.effect-blur .cover-backdrop {
+    position:absolute;
+    z-index:-1;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transform:scale(1.25);
+    filter:blur(18px) saturate(1.5) brightness(.8);
+}

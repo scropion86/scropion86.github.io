@@ -6,6 +6,11 @@ summary: "Meet the redesigned Geely Helper, customise your Coolray’s home scre
 tags: [ "Geely Coolray", "Infotainment", "Android", "Car Technology" ]
 publishDate: 2026-12-30T11:00:00+03:00
 author: "Mohammed Lotfy"
+cover: "1.png"
+effect: "blue"
+banner: "coolray"
+bannerTitle: "Geely Helper 0.67 for the Coolray"
+bannerIntro: "A redesigned launcher, customisable dashboard and connected Android app for the 2024 Geely Coolray."
 # expiryDate: 2030-05-01T11:00:00+07:00
 ---
 

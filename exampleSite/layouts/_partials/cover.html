@@ -1,0 +1,18 @@
+{{- /* The featured story and the cards use the same visual treatment. */ -}}
+{{- $effect := lower (strings.TrimSpace (printf "%v" (.page.Params.effect | default "none"))) -}}
+{{- if not (in (slice "none" "blue" "lavender" "aurora" "sunset" "blueprint" "graphite" "paper" "blur") $effect) -}}
+    {{- warnf "%s: unknown cover effect %q, using none" .page.RelPermalink $effect -}}
+    {{- $effect = "none" -}}
+{{- end -}}
+{{- $image := .image -}}
+{{- $portrait := false -}}
+{{- if ne $image.MediaType.SubType "svg" -}}
+    {{- $portrait = gt $image.Height $image.Width -}}
+    {{- $image = $image.Fit (cond .featured "1280x1280 webp q88" "960x960 webp q90") -}}
+{{- end -}}
+<span class="artwork effect-{{ $effect }}{{ if $portrait }} portrait-cover{{ end }}">
+    {{- if eq $effect "blur" }}
+    <img class="cover-backdrop" src="{{ $image.RelPermalink }}" alt="" loading="{{ .loading }}">
+    {{- end }}
+    <img class="cover-image" src="{{ $image.RelPermalink }}" alt="" loading="{{ .loading }}"{{ if .featured }} fetchpriority="high"{{ end }}>
+</span>

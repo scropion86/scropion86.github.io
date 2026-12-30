@@ -1,19 +1,10 @@
 {{ $page := .page }}
 {{ $info := partial "func/article.html" $page }}
 {{ $image := partial "func/GetImage.html" $page }}
-{{ $art := $info.art.art }}
 <article class="story" data-lang="{{ $info.lang }}">
     {{ with $image }}
-        <a class="artwork {{ $art }}" href="{{ $page.RelPermalink }}" aria-hidden="true" tabindex="-1">
-            {{ if eq $art "navigation" }}
-                <img src="{{ "images/editorial/navigation.svg" | relURL }}" alt="" loading="lazy">
-            {{ else if eq $art "companion" }}
-                {{ with $page.Resources.GetMatch "4.png" }}
-                <img class="device" src="{{ (.Resize "500x webp q90").RelPermalink }}" alt="" loading="lazy">
-                {{ end }}
-            {{ else }}
-                <img {{ if eq $art "dashboard" }}class="device"{{ end }} src="{{ if eq .MediaType.SubType "svg" }}{{ .RelPermalink }}{{ else }}{{ (.Fit "960x800 webp q90").RelPermalink }}{{ end }}" alt="" loading="{{ $.loading | default "lazy" }}">
-            {{ end }}
+        <a href="{{ $page.RelPermalink }}" aria-hidden="true" tabindex="-1">
+            {{ partial "cover.html" (dict "page" $page "image" . "featured" false "loading" ($.loading | default "lazy")) }}
         </a>
     {{ end }}
     <div class="story-info" dir="{{ if $info.rtl }}rtl{{ else }}ltr{{ end }}" lang="{{ $info.lang }}">
