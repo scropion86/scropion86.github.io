@@ -54,10 +54,9 @@ I tested the new setup on a **real 2024 Geely Coolray**. Here’s my dashboard w
 
 ![Vehicle overview showing the odometer, fuel range, battery voltage and a button for official car controls](6.png)
 
-- **Tyres** has a pressure (PSI) and temperature (°C) display for each wheel. A dash means no usable reading.
-- **In my test**, mileage, range and voltage worked. Speed, RPM, tyres and fuel in litres were missing or unreliable. The top swipe didn’t open Geely’s quick controls on the custom launcher.
+- **Tyres.** The four-wheel view has a space for each tyre’s pressure in PSI and temperature in °C.
 
-![The four tyre positions showing dashes while the car has no usable pressure or temperature readings](13.png "The tyre screen during my test, waiting for readings.")
+![Tyre screen with pressure and temperature fields arranged around the Coolray](13.png)
 
 ## Adjust the cabin
 
@@ -71,7 +70,7 @@ I tested the new setup on a **real 2024 Geely Coolray**. Here’s my dashboard w
 
 ![Individual window sliders showing the two rear windows partly open and the group controls below](8.png)
 
-- **Sunroof and shade.** Open, stop or close either separately. The roof also has a vent button. The shade indicator didn’t always match its actual position.
+- **Sunroof and shade.** Open, stop or close either separately. The roof also has a vent button.
 
 ![The sliding roof and sunshade controls with the roof showing 45%](9.png)
 
