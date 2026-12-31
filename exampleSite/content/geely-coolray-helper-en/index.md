@@ -1,8 +1,8 @@
 ---
-title: "Geely Helper 0.67 Brings a New Launcher and Companion App to the Coolray"
+title: "Geely Helper for the Coolray — a new home screen and a phone app"
 date: 2026-12-30T11:00:00+03:00
 draft: false
-summary: "Meet the redesigned Geely Helper, customise your Coolray’s home screen and connect an Android phone with Companion 1.8."
+summary: "I tested Geely Helper on a 2024 Coolray. See how to customise the dashboard, control the cabin and connect an Android phone with Companion."
 tags: [ "Geely Coolray", "Infotainment", "Android", "Car Technology" ]
 publishDate: 2026-12-30T11:00:00+03:00
 author: "Mohammed Lotfy"
@@ -10,69 +10,97 @@ cover: "1.png"
 effect: "blue"
 rotation: -7
 banner: "coolray"
-bannerTitle: "Geely Helper 0.67 for the Coolray"
-bannerIntro: "A redesigned launcher, customisable dashboard and connected Android app for the 2024 Geely Coolray."
+bannerTitle: "Geely Helper for the Coolray"
+bannerIntro: "A customisable launcher and a connected Android app, tested on a 2024 Geely Coolray."
 # expiryDate: 2030-05-01T11:00:00+07:00
 ---
 
-With **Geely Helper v0.67**, you can turn the home screen of your 2024 Coolray into a dashboard built around the way you drive. Put navigation within easy reach, see fuel range and litres together, and adjust seat ventilation with a tap. Connect **Companion v1.8** to bring the same everyday controls to your Android phone.
+I replaced Geely Helper’s old rows of buttons with a **customisable home screen** and built **Companion** to bring the car controls to Android phones.
 
-If you used an earlier version of Helper, the first thing you’ll notice is how much the layout has changed. The old rows of buttons have given way to a dark, bilingual interface with larger buttons, rounded panels and a picture of your Coolray at the centre. Vehicle controls and settings now have their own sections. For the first time, Helper can also be the screen that opens when you press Home.
+I tested the new setup on a **real 2024 Geely Coolray**. Here’s my dashboard with fuel range on the left and seat ventilation one tap away.
 
-![The new Geely Helper launcher with a silver Coolray, vehicle information cards, quick controls and a customisable dock](1.png)
+![Geely Helper on the Coolray showing 226 km of range, the car in the centre and six shortcuts along the bottom](1.png)
 
-## A home screen you can make your own
+## Make the home screen yours
 
-The new launcher is optional. You can keep the factory home screen and open Helper as an app, or make Helper your default from the car’s settings.
+- **Preview the launcher** in Settings → Launcher → View dashboard. Choose Helper or the factory launcher as your default on the car.
+- **Match your Coolray** with a choice of 13 exterior colours.
 
-Start with the car itself. Pick one of **13 exterior colours** to match your Coolray. Tap the car to see vehicle details or open Geely’s original controls for features outside Helper.
+![Vehicle colour settings with a silver Coolray and 13 paint choices](2.png)
 
-![The vehicle colour selector with a preview of the Coolray and all 13 paint choices](2.png)
+- **Four cards.** Choose speed, range, fuel remaining, mileage, RPM, battery voltage, coolant warnings, tyres or vehicle health. The bottom-right card holds one reading.
+- **Three quick controls.** Assign either seat, ambient lighting, daytime lights, climate, windows or sunroof. Tap a seat to change ventilation levels. Hold it to open Climate.
 
-Then decide what deserves space on your dashboard.
+![Launcher settings showing the four card positions and their selected readings](3.png)
 
-- **Four information cards** let you choose from speed, fuel range, remaining litres, battery voltage, odometer, engine speed, tyre pressure, coolant warnings and vehicle health. The fuel card puts distance and litres together. The ≈ symbol marks an estimate.
-- **Three quick controls** start with driver and passenger seat ventilation and ambient lighting. Tap a seat shortcut to cycle through its levels, or hold it to open Climate. You can swap in shortcuts for the windows, sunroof or daytime running lights.
-- **A fully editable dock** holds up to six apps or widgets. Move your favourite navigation app closer, add music, radio, CarPlay or Android Auto, or remove any shortcut you don’t use. The Apps screen displays installed apps as cards with their own names and icons.
+- **Six dock slots.** Hold a shortcut to replace, move or remove it. You can reset the layout anytime.
+- **App icons.** Launch music, maps, radio, Android Auto or CarPlay where supported. Choose **Edit dock** to pin favourites.
 
-The sidebar puts Vehicle, Climate, Home, Apps and Back in that order. Tap Back to return one screen or hold it to see recent apps.
+![The Coolray app drawer with large app icons, two pages and an Edit dock button](5.png)
 
-## Everyday controls in the redesigned Helper
+## Pick a sidebar
 
-Open **Windows & roof** to see a rotating view of the Coolray. Drag the car to change the viewing angle, adjust an individual window in 10% steps, or open, stop and close all four together. The sunroof and sunshade have separate controls.
+- **Stock** keeps Geely’s original controls.
+- **Helper** shows temperature and fan speed alongside Vehicle, Home, Apps and Back.
+- **Dashboard** highlights the active screen when Helper is the default launcher.
+- **Both custom bars** support full-screen auto-hide. Hold Back for recent apps or enable the floating Helper button for quick access.
 
-![The redesigned Windows & roof screen with four position sliders and group controls](3.png)
+![The Appearance page with Stock, Helper and Dashboard sidebar styles, auto-hide and floating button options](11.png)
 
-**Climate** brings temperature, fan speed, airflow and both front seats onto one screen. Adjust the temperature in half-degree steps from 17.5 to 32 °C, choose fan levels 0–8 and select one of five airflow directions. You can also switch between fresh air and recirculation, use A/C, MAX A/C or AUTO, and open the factory climate panel.
+## Check the car at a glance
 
-**Lights** gives you daytime running lights, ambient lighting power and brightness, and five modes. Choose Custom to pick a colour from the spectrum, or select Breathe, Drive, Speed or Cycle.
+- **Tap the car** for doors, mileage, fuel range, battery voltage and coolant status. Home also shows gear and Auto Hold.
+- **Open official car controls** takes you to Geely’s own settings.
 
-There’s also an option to **disable engine Start/Stop when you select Eco** using the car’s physical selector. Helper sends the request once. If you switch Start/Stop back on, it stays on for the rest of that Eco session.
+![Vehicle overview showing the odometer, fuel range, battery voltage and a button for official car controls](6.png)
 
-## Meet Companion on your Android phone
+- **Tyres** has a pressure (PSI) and temperature (°C) display for each wheel. A dash means no usable reading.
+- **In my test**, mileage, range and voltage worked. Speed, RPM, tyres and fuel in litres were missing or unreliable. The top swipe didn’t open Geely’s quick controls on the custom launcher.
 
-Companion brings the same layout and controls to your phone. While connected, you can check the reported climate settings, adjust the A/C and seat ventilation, operate the windows, roof and shade, change the lighting and set your Eco preference.
+![The four tyre positions showing dashes while the car has no usable pressure or temperature readings](13.png "The tyre screen during my test, waiting for readings.")
 
-<div style="max-width: min(100%, 280px); margin-inline: auto;">
+## Adjust the cabin
 
-![Companion connected to Geely Helper v0.67 on an Android phone, showing vehicle controls and the Eco preference](4.png)
+- **Climate.** Set 17–32 °C in half-degree steps, fan levels 0–8 and five airflow directions. Choose fresh air, recirculation, A/C, MAX A/C or AUTO.
+- **Seats.** Set each front seat to Off or one of three ventilation levels. Open Geely’s climate panel for more controls.
+- **Eco.** Automatically disable engine Start/Stop when you select Eco in the car.
 
-</div>
+![Climate set to 19 °C and fan level 2, with separate controls for both front seats](7.png)
 
-Shared settings work in both directions. Change Helper’s language on the car and the phone follows. Change a shared preference on the phone and Helper picks it up. The default launcher choice stays on the car.
+- **Windows.** Adjust each in 10% steps or open, stop and close all four together. The car preview rotates automatically.
 
-You can also send an APK from your phone for installation on the head unit. The Apps section lets you enable, disable or uninstall added apps and hide or restore their icons.
+![Individual window sliders showing the two rear windows partly open and the group controls below](8.png)
 
-## Set up the car and phone
+- **Sunroof and shade.** Open, stop or close either separately. The roof also has a vent button. The shade indicator didn’t always match its actual position.
 
-1. On the car, open **Settings → Connectivity**, enable Companion and set a password.
-2. Connect both devices to the same trusted Wi-Fi network or hotspot. The local connection is unencrypted.
-3. On the phone, open **Settings → Connection**. Scan for the car or enter the address and port shown on its screen, then enter your password. The address in the screenshot belongs to the emulator.
+![The sliding roof and sunshade controls with the roof showing 45%](9.png)
 
-Under **Settings**, you can choose English, Arabic or the car’s language, adjust the clock and time zone, and configure Wi-Fi at startup, steering wheel buttons and QDLink.
+- **Lighting.** Toggle daytime lights and ambient lighting. Set brightness and choose Custom, Breathe, Drive, Speed or Cycle. Custom unlocks the colour spectrum.
 
-Appearance options include the custom sidebar, a floating button and Hide mode. After you verify a personal recovery code in the car dialer, Hide mode can temporarily restore the factory launcher and sidebar and hide added apps. Your layout is saved for when you return.
+![Ambient lighting set to Custom with a cyan colour selected and a brightness slider](10.png)
 
-To try the release, open **Settings → Launcher → View dashboard**. You can explore the layout before choosing **Default Home → Geely helper**, and switch back to **Factory launcher** at any time.
+## Connect your Android phone
 
-*These screenshots come from Android emulators. A dash marks an unavailable reading. The Coolray’s IHU715P still needs in-car testing for default Home selection, vehicle readings and controls, and APK installation.*
+1. In **Settings → Connectivity** on the car, enable Companion and set a password.
+2. Join the same trusted Wi-Fi network or hotspot on both devices. The local connection is unencrypted.
+3. On the phone, open **Settings → Connection**. Find the car on Wi-Fi or enter its IP and port, then enter your password.
+
+- **From Companion**, adjust climate, seat ventilation, windows, roof, shade, lighting and the Eco Start/Stop preference.
+- **Sync both ways.** Change shared settings like language or sidebar on either screen. Choose the default launcher on the car only.
+
+![Companion on Android with the rotating Coolray preview, individual window sliders and controls for all windows](4.png)
+
+## Manage apps and settings
+
+- **Install apps.** Choose a trusted APK in Companion’s Apps tab and confirm installation on the car.
+- **Manage added apps.** Enable, disable or uninstall them. Hide and restore individual icons.
+- **Language and time.** Choose English, Arabic or Follow car. Set date, time and time zone manually or automatically. Choose a 12- or 24-hour clock.
+
+![Companion settings for following the car’s language, setting the clock and choosing a time zone](14.png)
+
+- **System.** Configure startup Wi-Fi, steering-wheel buttons (Smart, Force or Original) and QDLink. Restart the head unit if needed.
+- **Hide mode.** Temporarily restore the factory launcher and sidebar, hide added apps and remove the floating button. Test your recovery code in the car’s dialler first. Use it to reopen Helper and restore your layout.
+
+![Default Home settings with the choice between the factory launcher and Geely Helper](12.png)
+
+*The in-car screenshots come from my Coolray. The colour picker and phone screens are emulator previews.*
